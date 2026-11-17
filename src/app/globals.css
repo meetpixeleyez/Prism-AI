@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 24% 97%;   /* #f0f4f9 - Gemini light canvas */
+    --foreground: 224 25% 12%;   /* #15181e */
+    --muted: 220 16% 92%;        /* #e5ebf3 */
+    --muted-foreground: 220 12% 44%; /* #5f6673 */
+    --border: 220 16% 89%;       /* #dce1e9 */
+    --surface: 0 0% 100%;        /* #ffffff - pure white cards */
+    --accent: 228 85% 62%;       /* #4E82EE - Gemini electric blue */
+    --accent-foreground: 0 0% 100%;
+    --danger: 0 72% 51%;
+    --code-bg: 220 16% 94%;
+    --hl-keyword: 262 65% 55%; --hl-string: 160 70% 32%; --hl-number: 24 85% 46%;
+    --hl-comment: 225 10% 48%; --hl-title: 214 75% 48%; --hl-attr: 340 70% 50%;
+  }
+  .dark {
+    --background: 220 14% 8%;    /* #131314 - Gemini dark canvas */
+    --foreground: 220 18% 94%;   /* #e3e7ee */
+    --muted: 220 12% 15%;        /* #1e1f20 - Gemini dark muted */
+    --muted-foreground: 220 10% 64%; /* #9aa0a6 */
+    --border: 220 10% 18%;       /* #27282b */
+    --surface: 220 12% 11%;      /* #17181a - Gemini dark surface */
+    --accent: 228 90% 68%;       /* #6699ff */
+    --accent-foreground: 220 14% 8%;
+    --danger: 0 80% 68%;
+    --code-bg: 220 14% 6%;
+    --hl-keyword: 267 85% 76%; --hl-string: 150 55% 62%; --hl-number: 28 90% 66%;
+    --hl-comment: 220 9% 55%; --hl-title: 211 90% 72%; --hl-attr: 345 85% 74%;
+  }
+  * { @apply border-border; }
+  html, body { height: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-accent/20;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  :focus-visible { @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-background; }
+}
+
+@layer utilities {
+  .bg-brand-gradient {
+    background: linear-gradient(135deg, #4E82EE 0%, #7A52EB 48%, #FF6584 100%);
+  }
+  .text-brand-gradient {
+    background: linear-gradient(135deg, #4E82EE 0%, #7A52EB 48%, #FF6584 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gemini-animated {
+    background: linear-gradient(90deg, #4E82EE, #7A52EB, #FF6584, #00C9A7, #4E82EE);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: geminiShimmer 8s linear infinite;
+  }
+  .gemini-glow {
+    box-shadow: 0 0 25px -4px rgba(78, 130, 238, 0.22), 0 0 12px -2px rgba(122, 82, 235, 0.18);
+  }
+  .brand-glow {
+    box-shadow: 0 0 24px -4px rgba(78, 130, 238, 0.22), 0 0 12px -2px rgba(122, 82, 235, 0.16);
+  }
+}
+
+@keyframes geminiShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .text-gemini-animated {
+    animation: none !important;
+  }
+  .caret::after {
+    animation: none !important;
+  }
+}
+
+/* Syntax highlighting (highlight.js classes) */
+.hljs { color: hsl(var(--foreground)); background: transparent; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-doctag, .hljs-meta { color: hsl(var(--hl-keyword)); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-meta .hljs-string { color: hsl(var(--hl-string)); }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: hsl(var(--hl-number)); }
+.hljs-comment, .hljs-quote, .hljs-deletion { color: hsl(var(--hl-comment)); font-style: italic; }
+.hljs-title, .hljs-title.function_, .hljs-section, .hljs-function { color: hsl(var(--hl-title)); }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-name, .hljs-type, .hljs-params { color: hsl(var(--hl-attr)); }
+
+/* Markdown */
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md :not(pre) > code {
+  @apply rounded-md bg-muted px-2 py-0.5 text-[0.875em] font-medium;
+}
+.md :not(pre) > code::before, .md :not(pre) > code::after { content: none; }
+.md pre {
+  margin: 0;
+  background: transparent;
+  white-space: pre !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+.md pre code {
+  white-space: pre !important;
+  display: block;
+}
+
+/* Code block custom scrollbars and generous padding */
+.code-block-scroll {
+  padding: 1.25rem !important; /* Generous padding so code never touches snippet borders */
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+}
+.code-block-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.code-block-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.code-block-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 9999px;
+}
+.code-block-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+.code-block-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.md table { @apply my-4 block w-full overflow-x-auto text-sm; }
+.md th { @apply bg-muted font-semibold; }
+.md a { @apply text-accent underline underline-offset-2; }
+
+.caret::after {
+  content: ""; display: inline-block; width: 6px; height: 1.05em; margin-left: 2px;
+  vertical-align: text-bottom; background: hsl(var(--accent)); animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
